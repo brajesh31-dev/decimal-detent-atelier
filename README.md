@@ -44,7 +44,7 @@ With a min attribute the native step base is the minimum. The 0.1 base with 0.25
 
 ## Independent grid
 
-Configuration is held in integer hundredths. Eligible points are min+k×step for integer k≥0; last is ≤ max. Only values at cent resolution, within a floating representation tolerance of 1e−8 of one hundredth, can be valid in the model. Normalizing exact cents before nearest selection avoids binary representation errors at midpoint ties. For arbitrary finite off-grid values, nearest chooses the closest eligible detent by rounding the grid index and clamping, choosing the higher index on a tie. Native validity must also pass; the model is deliberately bounded and not a general HTML number parser.
+Configuration is held in integer hundredths. Eligible points are min+k×step for integer k≥0; last is ≤ max. Only values at cent resolution, within a floating representation tolerance of 1e−8 of one hundredth, can be valid in the model. Nearest compares the finite input in native number units against each consecutive pair's decimal midpoint, rather than multiplying the input by 100 before deciding a tie. This chooses the higher eligible point on equality; for example, 0.575 between 0.45 and 0.70 selects 0.70 even though multiplication by 100 may place the binary approximation below 57.5. Native validity must also pass; the model is deliberately bounded and not a general HTML number parser.
 
 Actual SVG ticks use x=20+(c−min)×360/(max−min) in a 400×110 viewbox. Applied pointer uses the exact same map. Tick count equals the real number of eligible points, with no invented end tick when maximum is off-grid.
 
@@ -66,7 +66,7 @@ flowchart LR
   A --> S[SVG ticks and pointer]
 ```
 
-- Model fixture: all 5,967 cent candidates over 27 configurations vs independently enumerated grid and sorted nearest-distance oracle; explicit default, offset, tie, empty and endpoint examples.
+- Model fixture: all 5,967 cent and 11,907 half-cent candidates over 27 configurations vs independently enumerated grid and sorted nearest-distance oracle; explicit default, offset, tie, empty and endpoint examples.
 - Eight actual Chromium journeys 320/390/768/1280 widths × both motion settings. Assert genuine number attrs, valueAsNumber, required, actual FormData, checkValidity and specific flags, native keyboard step, mobile touch Apply, independent receipts, actual SVG tick data/coordinates/positive stroke length and pointer, draft/snap/restore/undo/reset and archive, changed max/step, local GET only, all artwork, no overflow/404/page errors.
 - Pinned Pages after model/browser checks, independent CodeQL with full JS extraction opt-in.
 
