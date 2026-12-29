@@ -113,6 +113,13 @@ async function journey(browser,url,width,motion) {
   await l("max").selectOption("200");await l("step").selectOption("10");
   await l("apply").click();await applied("1.2",20,200,10,
     Array.from({length:19},(_,i)=>20+i*10));
+  await l("max").selectOption("100");await l("step").selectOption("25");
+  await l("number").fill("0.575");
+  await native("0.575","0.2","1","0.25","stepMismatch","Off the step grid","0.7");
+  assert.equal(await l("apply").isDisabled(),true);
+  await applied("1.2",20,200,10,Array.from({length:19},(_,i)=>20+i*10));
+  await l("snap").click();await native("0.7","0.2","1","0.25","None","On the step grid","0.7");
+  await l("apply").click();await applied("0.7",20,100,25,[20,45,70,95]);
   assert.ok(requests.every(r=>r.method==="GET"&&r.url.startsWith(url)));
   await fit(page,width,motion);
   assert.equal((await page.goto(url+"missing")).status(),404);
