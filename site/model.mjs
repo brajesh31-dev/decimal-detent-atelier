@@ -16,12 +16,14 @@ export function ticks(s){
 export function inspect(s){
   const grid=ticks(s);
   if(s.value.trim()==="")return {valid:false,reason:"Required",nearest:null,grid};
-  const n=Number(s.value)*100;
+  const value=Number(s.value),n=value*100;
   if(!Number.isFinite(n))return {valid:false,reason:"Not numeric",nearest:null,grid};
   const c=Math.round(n);
   const exact=Math.abs(n-c)<1e-8;
-  const normalized=exact?c:n;
-  const index=Math.max(0,Math.min(grid.length-1,Math.round((normalized-s.min)/s.step)));
+  // Compare values in native number units against each decimal midpoint.
+  // Multiplication by 100 can round 0.575 down to 57.49999999999999.
+  let index=0;
+  while(index+1<grid.length&&value>=(grid[index]+grid[index+1])/200)index++;
   const nearest=grid[index];
   const reason=n<s.min-1e-8?"Below minimum":n>s.max+1e-8?"Above maximum":
     !exact||(c-s.min)%s.step!==0?"Off the step grid":"On the step grid";
