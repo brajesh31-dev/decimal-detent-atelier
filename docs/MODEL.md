@@ -1,0 +1,3 @@
+# Numeric model
+
+Min/max/step configuration in integer hundredths: min 0/10/20, max100/150/200, step10/25/50. Grid min+k*step bounded by max. Convert finite draft to hundredths; near-integer tolerance 1e−8 of one hundredth handles binary roundoff. Model requires cent resolution, in bounds and modular alignment from minimum. Nearest detent clamps rounded index, exact cent normalization before rounding prevents midpoint error; tie upward. Independent oracle enumerates integer eligible points and sorts by absolute distance and descending value for all 5,967 cent cases. Actual SVG x=20+(c−min)*360/(max−min). Native validity also required. Not a universal decimal parser or physical calibration.
